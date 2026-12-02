@@ -8,6 +8,8 @@ header:
   actions:
     - label: "Start learning"
       url: "/lessons/"
+    - label: "Shop handmade"
+      url: "/shop/"
 excerpt: "Simple crochet lessons, tips, and ideas for beginners."
 intro:
   - excerpt: "New to crochet? Start with these three lessons, in order."
@@ -38,7 +40,13 @@ feature_row:
 {% include feature_row id="intro" type="center" %}
 
 {% include feature_row %}
-<h2 style="text-align:center">Handmade by The Knit Wit</h2>
-<p style="text-align:center">Crochet keychains and bookmarks, made with love.</p>
-{% include shop-grid.html limit=6 %}
-<p style="text-align:center"><a class="btn btn--primary" href="/shop/">See everything in the shop</a></p>
+
+<div style="max-width:1100px;margin:3em auto 0;padding:0 12px">
+<h2 style="text-align:center;margin-bottom:.2em">Made by hand, with love</h2>
+<p style="text-align:center;margin-top:0">A little peek at what we crochet.</p>
+{% include gallery-grid.html limit=6 %}
+<p style="text-align:center">
+<a class="btn btn--primary" href="/gallery/">See the full gallery</a>
+<a class="btn btn--primary" href="/shop/">Visit the shop</a>
+</p>
+</div>
