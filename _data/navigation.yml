@@ -3,5 +3,7 @@ main:
     url: /lessons/
   - title: "Shop"
     url: /shop/
+  - title: "Gallery"
+    url: /gallery/
   - title: "About"
     url: /about/
