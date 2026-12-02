@@ -1,0 +1,38 @@
+<style>
+.gal-grid{column-count:3;column-gap:16px;margin:1.5em 0}
+@media (max-width:900px){.gal-grid{column-count:2}}
+.gal-item{break-inside:avoid;margin:0 0 16px;border-radius:14px;overflow:hidden;background:#faf6ee;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.gal-item:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14)}
+.gal-item img{display:block;width:100%;height:auto;margin:0}
+.gal-cap{margin:0;padding:8px 12px 10px;font-size:.85em;color:#2f4a3a;text-align:center}
+.gal-lb{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(20,30,24,.88);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;cursor:zoom-out}
+.gal-lb.open{display:flex}
+.gal-lb img{max-width:100%;max-height:92vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+</style>
+{%- assign gitems = site.data.gallery -%}
+{%- if include.limit -%}{%- assign gitems = gitems | slice: 0, include.limit -%}{%- endif -%}
+<div class="gal-grid">
+{%- for g in gitems %}
+<div class="gal-item">
+<img src="{{ g.image | relative_url }}" alt="{{ g.alt }}" loading="lazy">
+{%- if g.caption %}<p class="gal-cap">{{ g.caption }}</p>{% endif %}
+</div>
+{%- endfor %}
+</div>
+<div class="gal-lb" id="gal-lb"><img id="gal-lb-img" alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('gal-lb');
+  var big=document.getElementById('gal-lb-img');
+  if(!lb||!big){return;}
+  document.querySelectorAll('.gal-item img').forEach(function(t){
+    t.addEventListener('click',function(){
+      big.src=t.src; big.alt=t.alt; lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open');});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){lb.classList.remove('open');}
+  });
+})();
+</script>
