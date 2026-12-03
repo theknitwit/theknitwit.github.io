@@ -2,17 +2,7 @@
 layout: splash
 title: "The Knit Wit"
 permalink: /
-header:
-  overlay_image: /assets/images/home-banner.jpg
-  overlay_filter: 0.2
-  actions:
-    - label: "Start learning"
-      url: "/lessons/"
-    - label: "Shop handmade"
-      url: "/shop/"
-excerpt: "Simple crochet lessons, tips, and ideas for beginners."
-intro:
-  - excerpt: "New to crochet? Start with these three lessons, in order."
+launch_end: ""
 feature_row:
   - title: "1. Slip Knot"
     image_path: /assets/images/card-slip-knot.jpg
@@ -37,16 +27,176 @@ feature_row:
     btn_class: "btn--primary"
 ---
 
-{% include feature_row id="intro" type="center" %}
+<style>
+.kw-band{--bg:#fff;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding:56px 0;margin:0}
+.kw-blush{--bg:#fbeee8}
+.kw-cream{--bg:#faf6ee}
+.kw-sage{--bg:#5f7464}
+.kw-wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.kw-center{text-align:center}
+.page__content .kw-h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.6rem,3vw,2.2rem);color:#2f4a3a;margin:0 0 .4em;line-height:1.2;text-align:center;border:0;padding:0}
+.kw-sub{text-align:center;color:#6b6b6b;margin:0 auto 1.6em;max-width:620px}
+.kw-btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95em;text-decoration:none;margin:0 10px 10px 0;transition:all .2s}
+.kw-btn-primary{background:#5f7464;color:#fff !important}
+.kw-btn-primary:hover{background:#b8924a}
+.kw-btn-ghost{border:2px solid #5f7464;color:#5f7464 !important;background:transparent}
+.kw-btn-ghost:hover{background:#5f7464;color:#fff !important}
+.kw-btn-light{background:#fff;color:#2f4a3a !important}
+.kw-btn-light:hover{background:#d9b46a}
 
-{% include feature_row %}
+/* Hero */
+.kw-hero{padding:48px 0 64px}
+.kw-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media (max-width:800px){.kw-hero-grid{grid-template-columns:1fr;text-align:center}}
+.kw-kicker{display:inline-block;font-size:.75em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b8924a;margin-bottom:12px}
+.page__content .kw-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;color:#2f4a3a;margin:0 0 .4em;border:0;padding:0}
+.kw-lead{font-size:1.1em;color:#5a5a5a;margin:0 0 1.4em;max-width:520px}
+@media (max-width:800px){.kw-lead{margin-left:auto;margin-right:auto}}
+.kw-trust{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (max-width:800px){.kw-trust{justify-content:center}}
+.kw-trust li{margin:0;font-size:.85em;color:#6b6b6b}
+.kw-trust li:before{content:"\2713";color:#5f7464;font-weight:700;margin-right:6px}
+.kw-hero-art{position:relative;display:flex;justify-content:center}
+.kw-arch{width:min(380px,82%);aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:#faf6ee;border:3px solid #b8924a;box-shadow:14px 14px 0 #eed4c8}
+.kw-arch img{width:100%;height:100%;object-fit:contain;margin:0;display:block}
+.kw-spark{position:absolute;color:#b8924a;font-size:1.6rem}
+.kw-spark.s1{top:6%;right:10%}
+.kw-spark.s2{bottom:12%;left:8%;font-size:1.1rem;color:#d9b46a}
 
-<div style="max-width:1100px;margin:3em auto 0;padding:0 12px">
-<h2 style="text-align:center;margin-bottom:.2em">Made by hand, with love</h2>
-<p style="text-align:center;margin-top:0">A little peek at what we crochet.</p>
-{% include gallery-grid.html limit=6 %}
-<p style="text-align:center">
-<a class="btn btn--primary" href="/gallery/">See the full gallery</a>
-<a class="btn btn--primary" href="/shop/">Visit the shop</a>
-</p>
+/* Category tiles */
+.kw-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:1.4em}
+@media (max-width:700px){.kw-tiles{grid-template-columns:1fr}}
+.kw-tile{display:block;text-decoration:none;background:#faf6ee;border:1px solid #eadfca;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.kw-tile:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
+.kw-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;margin:0;display:block}
+.kw-tile-label{display:block;padding:14px 16px;font-family:'Playfair Display',Georgia,serif;font-size:1.2em;color:#2f4a3a;text-align:center}
+
+/* Launch party */
+.kw-party{--bg:#fff7e6;padding-top:0}
+.kw-bunting{display:flex;justify-content:center;width:100vw;position:relative;left:50%;transform:translateX(-50%);overflow:hidden;margin-bottom:34px}
+.kw-bunting span{flex:0 0 auto;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:42px solid #8fa68a}
+.kw-bunting span:nth-child(4n+2){border-top-color:#e7b9a8}
+.kw-bunting span:nth-child(4n+3){border-top-color:#d9b46a}
+.kw-bunting span:nth-child(4n+4){border-top-color:#a99ac8}
+.kw-invite{position:relative;background:#fff;border:2px dashed #b8924a;border-radius:26px;padding:34px 20px 28px;text-align:center;margin:0 0 30px;background-image:radial-gradient(#e7b9a8 3px,transparent 3.5px),radial-gradient(#8fa68a 2.5px,transparent 3px),radial-gradient(#d9b46a 3px,transparent 3.5px);background-size:120px 120px,160px 160px,200px 200px;background-position:6px 12px,60px 70px,110px 6px}
+.kw-invite::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.88);border-radius:24px}
+.kw-invite>*{position:relative}
+.kw-pill{display:inline-block;background:#b8924a;color:#fff;font-size:.72em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:999px;margin-bottom:12px}
+.kw-party-text{max-width:620px;margin:0 auto;color:#5a5a5a}
+.kw-count{margin-top:16px;font-size:.95em;color:#2f4a3a}
+.kw-count span{display:inline-block;margin:4px 6px;padding:6px 12px;background:#fbeee8;border-radius:12px}
+
+/* Story */
+.kw-story{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+@media (max-width:800px){.kw-story{grid-template-columns:1fr;text-align:center}}
+.kw-story img{width:100%;max-width:380px;margin:0 auto;display:block;border-radius:24px;border:3px solid #fff;box-shadow:10px 10px 0 #eed4c8}
+.kw-story .kw-h2{text-align:left}
+@media (max-width:800px){.kw-story .kw-h2{text-align:center}}
+
+/* WhatsApp band */
+.kw-cta{text-align:center;color:#fff}
+.page__content .kw-cta .kw-h2{color:#fff}
+.kw-cta p{color:#e9efe9;max-width:560px;margin:0 auto 1.4em}
+</style>
+
+{% assign p_key = site.data.products | where: "category", "Keychains" | first %}
+{% assign p_book = site.data.products | where: "category", "Bookmarks" | first %}
+{% assign p_set = site.data.products | where: "category", "Sets" | first %}
+{% assign p_cup = site.data.products | where: "name", "Sleepy Coffee Cup" | first %}
+
+<section class="kw-band kw-blush kw-hero">
+<div class="kw-wrap kw-hero-grid">
+<div>
+<span class="kw-kicker">Handmade crochet &middot; Free lessons</span>
+<h1 class="kw-h1">Little crochet treats, made by hand.</h1>
+<p class="kw-lead">Keychains, bookmarks and cozy desserts, plus free step-by-step lessons so you can learn to make your own.</p>
+<p><a class="kw-btn kw-btn-primary" href="/shop/">Shop the collection</a><a class="kw-btn kw-btn-ghost" href="/lessons/">Start learning</a></p>
+<ul class="kw-trust"><li>Handmade, one at a time</li><li>Easy ordering on WhatsApp</li><li>Free lessons</li></ul>
 </div>
+<div class="kw-hero-art">
+<div class="kw-arch"><img src="{{ p_set.image | relative_url }}" alt="{{ p_set.alt }}"></div>
+<span class="kw-spark s1">&#10022;</span><span class="kw-spark s2">&#10022;</span>
+</div>
+</div>
+</section>
+
+<section class="kw-band">
+<div class="kw-wrap">
+<h2 class="kw-h2">Shop by category</h2>
+<p class="kw-sub">Small handmade pieces, crocheted with love.</p>
+<div class="kw-tiles">
+<a class="kw-tile" href="/shop/"><img src="{{ p_key.image | relative_url }}" alt="{{ p_key.alt }}"><span class="kw-tile-label">Keychains</span></a>
+<a class="kw-tile" href="/shop/"><img src="{{ p_book.image | relative_url }}" alt="{{ p_book.alt }}"><span class="kw-tile-label">Bookmarks</span></a>
+<a class="kw-tile" href="/shop/"><img src="{{ p_set.image | relative_url }}" alt="{{ p_set.alt }}"><span class="kw-tile-label">Sets</span></a>
+</div>
+</div>
+</section>
+
+<section class="kw-band kw-party">
+<div class="kw-bunting">{% for i in (1..60) %}<span></span>{% endfor %}</div>
+<div class="kw-wrap">
+<div class="kw-invite">
+<span class="kw-pill">You're invited</span>
+<h2 class="kw-h2">&#127881; The Knit Wit Launch Party &#127880;</h2>
+<p class="kw-party-text">Our first handmade collection has arrived, and every piece has a special party price. The crossed-out price is the regular price.</p>
+{% if page.launch_end and page.launch_end != "" %}<div class="kw-count" data-end="{{ page.launch_end }}"></div>{% endif %}
+</div>
+{% include shop-grid.html limit=4 %}
+<p class="kw-center"><a class="kw-btn kw-btn-primary" href="/shop/">See all party prices</a></p>
+</div>
+</section>
+
+<section class="kw-band kw-cream">
+<div class="kw-wrap kw-story">
+<div><img src="{{ p_cup.image | relative_url }}" alt="{{ p_cup.alt }}"></div>
+<div>
+<span class="kw-kicker">Our story</span>
+<h2 class="kw-h2">Made slowly, with love</h2>
+<p>The Knit Wit began with a hook, a ball of yarn and a love of tiny things. Every keychain and bookmark is crocheted by hand, so each piece is a little bit different.</p>
+<p>I also write free step-by-step lessons, so anyone can learn to crochet their own little treats.</p>
+<p><a class="kw-btn kw-btn-ghost" href="/about/">Read more</a></p>
+</div>
+</div>
+</section>
+
+<section class="kw-band">
+<div class="kw-wrap">
+<h2 class="kw-h2">Made by hand, with love</h2>
+<p class="kw-sub">A little peek at what we crochet.</p>
+{% include gallery-grid.html limit=6 %}
+<p class="kw-center"><a class="kw-btn kw-btn-ghost" href="/gallery/">See the full gallery</a></p>
+</div>
+</section>
+
+<section class="kw-band kw-blush">
+<div class="kw-wrap">
+<h2 class="kw-h2">Learn to crochet, for free</h2>
+<p class="kw-sub">New to crochet? Start with these three lessons, in order.</p>
+{% include feature_row %}
+<p class="kw-center"><a class="kw-btn kw-btn-primary" href="/lessons/">See all lessons</a></p>
+</div>
+</section>
+
+<section class="kw-band kw-sage kw-cta">
+<div class="kw-wrap">
+<h2 class="kw-h2">Join our WhatsApp channel</h2>
+<p>New creations, launch offers and behind-the-scenes, straight to your phone.</p>
+<a class="kw-btn kw-btn-light" href="https://whatsapp.com/channel/0029VbDsX5SH5JLvxKh5VX0a" target="_blank" rel="noopener">Join the channel</a>
+</div>
+</section>
+
+<script>
+(function(){
+  var el=document.querySelector('.kw-count');
+  if(!el){return;}
+  var end=new Date(el.getAttribute('data-end')+'T23:59:59').getTime();
+  if(isNaN(end)){el.style.display='none';return;}
+  function tick(){
+    var d=end-Date.now();
+    if(d<=0){el.textContent='The launch party has ended. Thank you for celebrating with us!';return;}
+    var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000);
+    el.innerHTML='<span><b>'+days+'</b> days</span><span><b>'+h+'</b> hours</span><span><b>'+m+'</b> min</span> left';
+  }
+  tick();setInterval(tick,30000);
+})();
+</script>
