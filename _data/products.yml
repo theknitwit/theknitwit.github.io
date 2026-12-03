@@ -1,6 +1,6 @@
 - name: "Strawberry Chocolate Cake Keychain"
   category: "Keychains"
-  image: /assets/images/card-set-hero.png
+  image: /assets/images/card-choc-cake-keychain.jpg
   alt: "Crochet chocolate cake keychain with a red strawberry on top"
   price: "OMR 1.500"
   old_price: "OMR 4.000"
@@ -28,7 +28,7 @@
   save: "Save OMR 2.500"
 - name: "Dessert Set on a Bobble Coaster"
   category: "Sets"
-  image: /assets/images/card-set-hero.jpg
+  image: /assets/images/card-set-hero.png
   alt: "Crochet coffee cup and cakes on a red bobble coaster"
   price: "OMR 5.000"
   old_price: "OMR 12.000"
