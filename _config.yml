@@ -1,4 +1,4 @@
-title: "Crochet for Beginners"
+`title: "Crochet for Beginners"
 logo: "/assets/images/the-kit-wit-logo-wide.png"
 email:
 description: "Simple crochet lessons for beginners by The Knit Wit."
@@ -8,8 +8,6 @@ search: true
 markdown: kramdown
 remote_theme: mmistakes/minimal-mistakes
 permalink: /:categories/:title/
-paginate: 5
-paginate_path: /page:num/
 
 include:
   - _pages
