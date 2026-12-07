@@ -1,6 +1,6 @@
 - image: /assets/images/card-set-hero.png
-  alt: "Crochet coffee cup and cakes on a red bobble coaster"
-  caption: "Dessert set on a bobble coaster"
+  alt: "Our hero handmade crochet piece"
+  caption: "Our hero piece"
 - image: /assets/images/card-coffee-cup.jpg
   alt: "Yellow crochet coffee cup with a sleepy face"
   caption: "Sleepy coffee cup"
@@ -10,9 +10,6 @@
 - image: /assets/images/card-choc-cake-keychain.jpg
   alt: "Crochet chocolate cake keychain with a strawberry"
   caption: "Strawberry chocolate cake keychain"
-- image: /assets/images/card-set-top.jpg
-  alt: "The crochet dessert set seen from above"
-  caption: "The dessert set from above"
 - image: /assets/images/bookmark-purple-1.jpg
   alt: "Purple and white crochet bookmark with a flower"
   caption: "Purple striped flower bookmark"
