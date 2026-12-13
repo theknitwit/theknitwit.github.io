@@ -26,13 +26,6 @@
   price: "OMR 1.500"
   old_price: "OMR 4.000"
   save: "Save OMR 2.500"
-- name: "Dessert Set on a Bobble Coaster"
-  category: "Sets"
-  image: /assets/images/card-set-hero.png
-  alt: "Crochet coffee cup and cakes on a red bobble coaster"
-  price: "OMR 5.000"
-  old_price: "OMR 12.000"
-  save: "Save OMR 7.000"
 - name: "Purple Striped Flower Bookmark"
   category: "Bookmarks"
   image: /assets/images/bookmark-purple-1.jpg
@@ -61,3 +54,72 @@
   price: "OMR 1.500"
   old_price: "OMR 4.500"
   save: "Save OMR 3.000"
+- name: "Small Bobble Coaster"
+  slug: "small-bobble-coaster"
+  category: "Coasters"
+  image: /assets/images/coaster-small-open.jpg
+  photos:
+    - /assets/images/coaster-small-open.jpg
+  alt: "Small handmade crochet coaster with a cream center, a dark brown ring and a red bobble edge"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A small handmade crochet coaster with a cream center, a dark brown ring and a red bobble edge. Use it on your desk or coffee table. When you are not using it, keep it in a basket as a little show piece."
+- name: "Large Bobble Coaster"
+  slug: "large-bobble-coaster"
+  category: "Coasters"
+  image: /assets/images/coaster-large-folded.jpg
+  photos:
+    - /assets/images/coaster-large-folded.jpg
+  alt: "Large handmade crochet coaster in white with a red bobble edge, folded closed"
+  price: "OMR 8.000"
+  old_price: "OMR 13.500"
+  save: "Save OMR 5.500"
+  desc: "A large handmade crochet coaster in white with a red bobble edge. It folds closed into a little bouquet shape, so it looks lovely in a basket on an office desk or coffee table."
+- name: "Small Coaster with Basket (Blue)"
+  slug: "small-coaster-basket-blue"
+  category: "Coasters"
+  image: /assets/images/coaster-blue-basket-folded.jpg
+  photos:
+    - /assets/images/coaster-blue-basket-folded.jpg
+    - /assets/images/coaster-blue-basket-open.jpg
+  alt: "Small handmade blue bobble crochet coaster folded inside a tan crochet basket with a brown rim"
+  price: "OMR 3.000"
+  old_price: "OMR 5.000"
+  save: "Save OMR 2.000"
+  desc: "A small handmade blue bobble coaster with its own crochet basket. Open the coaster flat to use it, or fold it into the basket and display it as a show piece on an office desk or coffee table."
+- name: "Small Coaster with Basket (Red)"
+  slug: "small-coaster-basket-red"
+  category: "Coasters"
+  image: /assets/images/coaster-red-basket-folded.jpg
+  photos:
+    - /assets/images/coaster-red-basket-folded.jpg
+    - /assets/images/coaster-red-basket-closeup.jpg
+  alt: "Small handmade red bobble crochet coaster folded inside a teal crochet basket"
+  price: "OMR 3.000"
+  old_price: "OMR 5.000"
+  save: "Save OMR 2.000"
+  desc: "A small handmade red bobble coaster with its own teal crochet basket. Open the coaster flat to use it, or fold it into the basket and display it as a show piece on an office desk or coffee table."
+- name: "Set of 3 Bobble Coasters"
+  slug: "set-of-3-bobble-coasters"
+  category: "Coasters"
+  image: /assets/images/coaster-set3-open.jpg
+  photos:
+    - /assets/images/coaster-set3-open.jpg
+    - /assets/images/coaster-set3-closed.jpg
+  alt: "Set of three handmade crochet bobble coasters: one large and two small"
+  price: "OMR 12.000"
+  old_price: "OMR 20.000"
+  save: "Save OMR 8.000"
+  desc: "A set of three handmade crochet bobble coasters: one large and two small. Use them on your desk or coffee table, or fold them closed into little bouquets to display."
+- name: "Set of 3 Coasters with 2 Baskets"
+  slug: "set-of-3-coasters-2-baskets"
+  category: "Coasters"
+  image: /assets/images/set3-closed-with-baskets.jpg
+  photos:
+    - /assets/images/set3-closed-with-baskets.jpg
+  alt: "Large white and red crochet coaster closed, with a blue coaster in a tan basket and a red coaster in a teal basket"
+  price: "OMR 15.000"
+  old_price: "OMR 25.000"
+  save: "Save OMR 10.000"
+  desc: "Three handmade crochet coasters, one large and two small, with two crochet baskets, one for each small coaster. Open them to use, or fold the small ones into their baskets and display the set on an office desk or coffee table."
