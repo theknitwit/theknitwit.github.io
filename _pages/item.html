@@ -1,0 +1,75 @@
+---
+title: "Product"
+permalink: /shop/item/
+layout: single
+author_profile: false
+---
+
+<style>
+.page__title{display:none}
+.pd-wrap{max-width:1000px;margin:0 auto}
+.pd-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+@media (max-width:800px){.pd-grid{grid-template-columns:1fr}}
+.pd-main{aspect-ratio:1/1;background:#faf6ee;border:1px solid #eadfca;border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pd-main img{width:100%;height:100%;object-fit:contain;margin:0;display:block}
+.pd-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pd-thumb{border:2px solid #eadfca;border-radius:12px;padding:0;width:76px;height:76px;overflow:hidden;background:#faf6ee;cursor:pointer}
+.pd-thumb.is-active{border-color:#5f7464}
+.pd-thumb img{width:100%;height:100%;object-fit:contain;margin:0;display:block}
+.pd-cat{margin:0 0 6px;font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:#9a8a6a;font-weight:600}
+.pd-name{font-family:'Playfair Display',Georgia,serif;font-size:1.9em;line-height:1.2;color:#2f4a3a;margin:0 0 10px}
+.pd-price{margin:0 0 2px}
+.pd-now{font-size:1.5em;font-weight:700;color:#2f4a3a}
+.pd-old{font-size:1em;color:#9a9a9a;text-decoration:line-through;margin-left:10px}
+.pd-save{margin:0 0 16px;color:#b8924a;font-weight:600;font-size:.9em}
+.pd-desc{margin:0 0 20px;color:#4a4a4a;line-height:1.6}
+.pd-btn{display:inline-block;padding:12px 26px;border-radius:999px;background:#5f7464;color:#fff !important;font-weight:600;text-decoration:none}
+.pd-btn:hover{background:#b8924a}
+.pd-back{display:inline-block;margin-top:18px;font-weight:600}
+</style>
+
+<div class="pd-wrap" id="pd-root"><p>Loading...</p></div>
+
+<script>
+(function(){
+  var products={{ site.data.products | jsonify }};
+  var number="{{ site.whatsapp_number }}";
+  var channel="{{ site.data.social.whatsapp_channel }}";
+  var base="{{ '' | relative_url }}";
+  var slug=new URLSearchParams(window.location.search).get('p');
+  var root=document.getElementById('pd-root');
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  var p=null;
+  for(var i=0;i<products.length;i++){if(products[i].slug===slug){p=products[i];break;}}
+  if(!p){
+    root.innerHTML='<p>Sorry, we could not find that product.</p><p><a class="pd-back" href="'+base+'/shop/">&larr; Back to the shop</a></p>';
+    return;
+  }
+  var photos=(p.photos&&p.photos.length)?p.photos:[p.image];
+  var msg='Hi, I would like to order: '+p.name;
+  var link=number?('https://wa.me/'+number+'?text='+encodeURIComponent(msg)):channel;
+  var thumbs='';
+  if(photos.length>1){
+    thumbs='<div class="pd-thumbs">'+photos.map(function(ph,k){
+      return '<button type="button" class="pd-thumb'+(k===0?' is-active':'')+'" data-src="'+esc(base+ph)+'"><img src="'+esc(base+ph)+'" alt=""></button>';
+    }).join('')+'</div>';
+  }
+  root.innerHTML=
+    '<div class="pd-grid"><div><div class="pd-main"><img id="pd-main-img" src="'+esc(base+photos[0])+'" alt="'+esc(p.alt)+'"></div>'+thumbs+'</div>'+
+    '<div><p class="pd-cat">'+esc(p.category)+'</p><h1 class="pd-name">'+esc(p.name)+'</h1>'+
+    '<p class="pd-price"><span class="pd-now">'+esc(p.price||'Message for price')+'</span>'+(p.old_price?'<span class="pd-old">'+esc(p.old_price)+'</span>':'')+'</p>'+
+    (p.save?'<p class="pd-save">'+esc(p.save)+'</p>':'')+
+    (p.desc?'<p class="pd-desc">'+esc(p.desc)+'</p>':'')+
+    '<a class="pd-btn" href="'+esc(link)+'" target="_blank" rel="noopener">Order on WhatsApp</a><br>'+
+    '<a class="pd-back" href="'+base+'/shop/">&larr; Back to the shop</a></div></div>';
+  document.title=p.name+' | The Knit Wit';
+  var main=document.getElementById('pd-main-img');
+  root.querySelectorAll('.pd-thumb').forEach(function(t){
+    t.addEventListener('click',function(){
+      main.src=t.getAttribute('data-src');
+      root.querySelectorAll('.pd-thumb').forEach(function(o){o.classList.remove('is-active');});
+      t.classList.add('is-active');
+    });
+  });
+})();
+</script>
