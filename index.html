@@ -64,8 +64,8 @@ feature_row:
 .kw-spark.s2{bottom:12%;left:8%;font-size:1.1rem;color:#d9b46a}
 
 /* Category tiles */
-.kw-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:1.4em}
-@media (max-width:700px){.kw-tiles{grid-template-columns:1fr}}
+.kw-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:1.4em}
+@media (max-width:900px){.kw-tiles{grid-template-columns:repeat(2,1fr);gap:14px}}
 .kw-tile{display:block;text-decoration:none;background:#faf6ee;border:1px solid #eadfca;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .kw-tile:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
 .kw-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;margin:0;display:block}
@@ -107,6 +107,7 @@ feature_row:
 
 {% assign p_key = site.data.products | where: "category", "Keychains" | first %}
 {% assign p_book = site.data.products | where: "category", "Bookmarks" | first %}
+{% assign p_coast = site.data.products | where: "category", "Coasters" | first %}
 {% assign p_set = site.data.products | where: "category", "Sets" | first %}
 {% assign p_cup = site.data.products | where: "name", "Sleepy Coffee Cup" | first %}
 
@@ -131,9 +132,10 @@ feature_row:
 <h2 class="kw-h2">Shop by category</h2>
 <p class="kw-sub">Small handmade pieces, crocheted with love.</p>
 <div class="kw-tiles">
-<a class="kw-tile" href="/shop/"><img src="{{ p_key.image | relative_url }}" alt="{{ p_key.alt }}"><span class="kw-tile-label">Keychains</span></a>
-<a class="kw-tile" href="/shop/"><img src="{{ p_book.image | relative_url }}" alt="{{ p_book.alt }}"><span class="kw-tile-label">Bookmarks</span></a>
-<a class="kw-tile" href="/shop/"><img src="{{ p_set.image | relative_url }}" alt="{{ p_set.alt }}"><span class="kw-tile-label">Sets</span></a>
+<a class="kw-tile" href="/shop/#Keychains"><img src="{{ p_key.image | relative_url }}" alt="{{ p_key.alt }}"><span class="kw-tile-label">Keychains</span></a>
+<a class="kw-tile" href="/shop/#Bookmarks"><img src="{{ p_book.image | relative_url }}" alt="{{ p_book.alt }}"><span class="kw-tile-label">Bookmarks</span></a>
+<a class="kw-tile" href="/shop/#Coasters"><img src="{{ p_coast.image | relative_url }}" alt="{{ p_coast.alt }}"><span class="kw-tile-label">Coasters</span></a>
+<a class="kw-tile" href="/gallery/"><img src="{{ '/assets/images/card-coffee-cup.jpg' | relative_url }}" alt="Sleepy crochet coffee cup"><span class="kw-tile-label">Gallery</span></a>
 </div>
 </div>
 </section>
