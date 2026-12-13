@@ -8,14 +8,17 @@
 .shop-card{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #eadfca;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
 .shop-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.12)}
 .shop-photo{aspect-ratio:1/1;background:#faf6ee;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.shop-photo a{display:block;width:100%;height:100%}
 .shop-photo img{width:100%;height:100%;object-fit:contain;margin:0;display:block}
 .shop-info{display:flex;flex-direction:column;flex:1;padding:14px 16px 18px}
 .shop-cat{margin:0 0 4px;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:#9a8a6a;font-weight:600}
 .shop-name{margin:0 0 8px;font-size:1.02em;line-height:1.3;font-weight:600;color:#2f4a3a;height:2.6em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.shop-name a{color:inherit;text-decoration:none}
 .shop-prices{margin:0 0 2px}
 .shop-price{font-size:1.15em;font-weight:700;color:#2f4a3a}
 .shop-old{font-size:.9em;color:#9a9a9a;text-decoration:line-through;margin-left:8px}
-.shop-save{margin:0 0 12px;font-size:.8em;color:#b8924a;font-weight:600}
+.shop-save{margin:0 0 8px;font-size:.8em;color:#b8924a;font-weight:600}
+.shop-more{display:block;margin:0 0 10px;font-size:.8em;font-weight:600}
 .shop-btn{display:block;margin-top:auto;text-align:center;padding:10px 14px;border-radius:999px;background:#5f7464;color:#fff !important;font-size:.9em;font-weight:600;text-decoration:none;transition:background .2s}
 .shop-btn:hover{background:#b8924a}
 </style>
@@ -36,13 +39,17 @@
 {%- else -%}
 {%- assign link = "https://whatsapp.com/channel/0029VbDsX5SH5JLvxKh5VX0a" -%}
 {%- endif -%}
+{%- capture detail -%}{{ '/shop/item/' | relative_url }}?p={{ p.slug }}{%- endcapture -%}
 <article class="shop-card" data-category="{{ p.category }}">
-<div class="shop-photo"><img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy"></div>
+<div class="shop-photo">
+{%- if p.slug %}<a href="{{ detail }}"><img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy"></a>{% else %}<img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy">{% endif %}
+</div>
 <div class="shop-info">
 <p class="shop-cat">{{ p.category }}</p>
-<p class="shop-name">{{ p.name }}</p>
+<p class="shop-name">{% if p.slug %}<a href="{{ detail }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</p>
 <p class="shop-prices"><span class="shop-price">{{ p.price | default: "Message for price" }}</span>{% if p.old_price %}<span class="shop-old">{{ p.old_price }}</span>{% endif %}</p>
 {%- if p.save %}<p class="shop-save">{{ p.save }}</p>{% else %}<p class="shop-save">&nbsp;</p>{% endif %}
+{%- if p.slug %}<a class="shop-more" href="{{ detail }}">View photos &amp; details</a>{% endif %}
 <a class="shop-btn" href="{{ link }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
 </div>
 </article>
