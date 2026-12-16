@@ -1,0 +1,20 @@
+- name: "Sleepy Coffee Cup"
+  image: /assets/images/card-coffee-cup.jpg
+  alt: "Yellow crochet coffee cup with a sleepy face"
+  link: "/shop/"
+- name: "Strawberry Chocolate Cake Keychain"
+  image: /assets/images/card-choc-cake-keychain.jpg
+  alt: "Crochet chocolate cake keychain with a red strawberry on top"
+  link: "/shop/"
+- name: "Coral Flower Bookmark with Card"
+  image: /assets/images/bookmark-flower-3.jpg
+  alt: "Crochet coral flower bookmark with a teal leaf on a Thank You card"
+  link: "/shop/"
+- name: "Purple Layer Cake Keychain"
+  image: /assets/images/card-purple-cake.jpg
+  alt: "Purple and cream crochet layer cake keychain with an orange topping"
+  link: "/shop/"
+- name: "Chocolate Swiss Roll"
+  image: /assets/images/card-choc-roll.jpg
+  alt: "Crochet chocolate swiss roll"
+  link: "/shop/"
