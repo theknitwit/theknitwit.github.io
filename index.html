@@ -43,8 +43,6 @@ feature_row:
 .kw-btn-ghost:hover{background:#5f7464;color:#fff !important}
 .kw-btn-light{background:#fff;color:#2f4a3a !important}
 .kw-btn-light:hover{background:#d9b46a}
-
-/* Hero */
 .kw-hero{padding:48px 0 64px}
 .kw-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 @media (max-width:800px){.kw-hero-grid{grid-template-columns:1fr;text-align:center}}
@@ -57,20 +55,18 @@ feature_row:
 .kw-trust li{margin:0;font-size:.85em;color:#6b6b6b}
 .kw-trust li:before{content:"\2713";color:#5f7464;font-weight:700;margin-right:6px}
 .kw-hero-art{position:relative;display:flex;justify-content:center}
-<div class="kw-arch"><img src="{{ '/assets/images/card-set-hero.png' | relative_url }}" alt="Our hero handmade crochet piece"></div>
+.kw-arch{width:min(400px,86%);aspect-ratio:5/6;border-radius:999px 999px 28px 28px;overflow:hidden;background:#faf6ee;border:3px solid #b8924a;box-shadow:14px 14px 0 #eed4c8}
+.kw-arch img{width:100%;height:100%;object-fit:contain;object-position:center 60%;padding:3%;box-sizing:border-box;margin:0;display:block}
 .kw-spark{position:absolute;color:#b8924a;font-size:1.6rem}
 .kw-spark.s1{top:6%;right:10%}
 .kw-spark.s2{bottom:12%;left:8%;font-size:1.1rem;color:#d9b46a}
-
-/* Category tiles */
+.kw-hero-cap{text-align:center;margin:12px 0 0;font-weight:600;color:#2f4a3a}
 .kw-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:1.4em}
 @media (max-width:900px){.kw-tiles{grid-template-columns:repeat(2,1fr);gap:14px}}
 .kw-tile{display:block;text-decoration:none;background:#faf6ee;border:1px solid #eadfca;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .kw-tile:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
 .kw-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;margin:0;display:block}
 .kw-tile-label{display:block;padding:14px 16px;font-family:'Playfair Display',Georgia,serif;font-size:1.2em;color:#2f4a3a;text-align:center}
-
-/* Launch party */
 .kw-party{--bg:#fff7e6;padding-top:0}
 .kw-bunting{display:flex;justify-content:center;width:100vw;position:relative;left:50%;transform:translateX(-50%);overflow:hidden;margin-bottom:34px}
 .kw-bunting span{flex:0 0 auto;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:42px solid #8fa68a}
@@ -84,19 +80,14 @@ feature_row:
 .kw-party-text{max-width:620px;margin:0 auto;color:#5a5a5a}
 .kw-count{margin-top:16px;font-size:.95em;color:#2f4a3a}
 .kw-count span{display:inline-block;margin:4px 6px;padding:6px 12px;background:#fbeee8;border-radius:12px}
-
-/* Story */
 .kw-story{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
 @media (max-width:800px){.kw-story{grid-template-columns:1fr;text-align:center}}
 .kw-story img{width:100%;max-width:380px;margin:0 auto;display:block;border-radius:24px;border:3px solid #fff;box-shadow:10px 10px 0 #eed4c8}
 .kw-story .kw-h2{text-align:left}
 @media (max-width:800px){.kw-story .kw-h2{text-align:center}}
-
-/* WhatsApp band */
 .kw-cta{text-align:center;color:#fff}
 .page__content .kw-cta .kw-h2{color:#fff}
 .kw-cta p{color:#e9efe9;max-width:560px;margin:0 auto 1.4em}
-/* Keep the launch invitation centered */
 .kw-party .kw-invite{display:block;box-sizing:border-box;width:100%;max-width:100%;margin-left:auto;margin-right:auto;text-align:center !important}
 .kw-party .kw-invite *{text-align:center !important;float:none !important}
 .kw-party .kw-invite .kw-party-text{display:block;max-width:620px;margin-left:auto !important;margin-right:auto !important}
@@ -107,8 +98,8 @@ feature_row:
 {% assign p_key = site.data.products | where: "category", "Keychains" | first %}
 {% assign p_book = site.data.products | where: "category", "Bookmarks" | first %}
 {% assign p_coast = site.data.products | where: "category", "Coasters" | first %}
-{% assign p_set = site.data.products | where: "category", "Sets" | first %}
 {% assign p_cup = site.data.products | where: "name", "Sleepy Coffee Cup" | first %}
+{% assign heroes = site.data.hero %}
 
 <section class="kw-band kw-blush kw-hero">
 <div class="kw-wrap kw-hero-grid">
@@ -119,9 +110,12 @@ feature_row:
 <p><a class="kw-btn kw-btn-primary" href="/shop/">Shop the collection</a><a class="kw-btn kw-btn-ghost" href="/lessons/">Start learning</a></p>
 <ul class="kw-trust"><li>Handmade, one at a time</li><li>Easy ordering on WhatsApp</li><li>Free lessons</li></ul>
 </div>
+<div>
 <div class="kw-hero-art">
-<div class="kw-arch"><img src="{{ p_set.image | relative_url }}" alt="{{ p_set.alt }}"></div>
+<a class="kw-arch" id="kw-hero-link" style="display:block" href="{{ '/shop/' | relative_url }}"><img id="kw-hero-img" src="{{ heroes[0].image | relative_url }}" alt="{{ heroes[0].alt }}"></a>
 <span class="kw-spark s1">&#10022;</span><span class="kw-spark s2">&#10022;</span>
+</div>
+<p class="kw-hero-cap" id="kw-hero-cap"></p>
 </div>
 </div>
 </section>
@@ -170,7 +164,7 @@ feature_row:
 <div class="kw-wrap">
 <h2 class="kw-h2">Made by hand, with love</h2>
 <p class="kw-sub">A little peek at what we crochet.</p>
-{% include gallery-grid.html limit=6 %}
+{% include gallery-grid.html limit=6 uniform=true %}
 <p class="kw-center"><a class="kw-btn kw-btn-ghost" href="/gallery/">See the full gallery</a></p>
 </div>
 </section>
@@ -205,5 +199,21 @@ feature_row:
     el.innerHTML='<span><b>'+days+'</b> days</span><span><b>'+h+'</b> hours</span><span><b>'+m+'</b> min</span> left';
   }
   tick();setInterval(tick,30000);
+})();
+</script>
+
+<script>
+(function(){
+  var items={{ site.data.hero | jsonify }};
+  if(!items||!items.length){return;}
+  var week=Math.floor((Math.floor(Date.now()/86400000)+3)/7);
+  var h=items[week%items.length];
+  var base="{{ '' | relative_url }}";
+  var img=document.getElementById('kw-hero-img');
+  var link=document.getElementById('kw-hero-link');
+  var cap=document.getElementById('kw-hero-cap');
+  if(img){img.src=base+h.image;img.alt=h.alt||h.name;}
+  if(link){link.href=base+(h.link||'/shop/');}
+  if(cap){cap.textContent="This week's favourite: "+h.name;}
 })();
 </script>
