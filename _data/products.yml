@@ -28,6 +28,7 @@
   save: "Save OMR 2.500"
 - name: "Purple Striped Flower Bookmark"
   category: "Bookmarks"
+  no_hero: true
   image: /assets/images/bookmark-purple-1.jpg
   alt: "Purple and white crochet bookmark with a purple flower"
   price: "OMR 2.000"
