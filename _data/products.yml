@@ -1,3 +1,50 @@
+- name: "Clownfish Keychain"
+  slug: "clownfish-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-clownfish-1.jpg
+  photos:
+    - /assets/images/keychain-clownfish-1.jpg
+    - /assets/images/keychain-clownfish-2.jpg
+  alt: "Handmade orange crochet clownfish keychain with a cream stripe and a googly eye"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A cheerful handmade crochet clownfish in bright orange with a cream stripe and a little googly eye. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Blue and Yellow Fish Keychain"
+  slug: "blue-yellow-fish-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-blue-yellow-fish-1.jpg
+  photos:
+    - /assets/images/keychain-blue-yellow-fish-1.jpg
+    - /assets/images/keychain-blue-yellow-fish-2.jpg
+    - /assets/images/keychain-blue-yellow-fish-3.jpg
+  alt: "Handmade crochet fish keychain with a yellow head and a teal body"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet fish with a sunny yellow head and a teal body and tail. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Orange Octopus Keychain"
+  slug: "orange-octopus-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-octopus-1.jpg
+  photos:
+    - /assets/images/keychain-octopus-1.jpg
+  alt: "Handmade orange crochet octopus keychain with a strand of colourful beads on a silver keyring"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A sweet handmade crochet octopus in bright orange with a little embroidered face. Shown here with a strand of colourful beads on a silver keyring. You can ask for it with beads or with a simple keyring, just message us on WhatsApp."
+- name: "Purple Shell Turtle Keychain"
+  slug: "purple-shell-turtle-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-turtle-1.jpg
+  photos:
+    - /assets/images/keychain-turtle-1.jpg
+  alt: "Handmade crochet turtle keychain with a purple shell and a cream body"
+  price: "OMR 2.500"
+  old_price: "OMR 4.200"
+  save: "Save OMR 1.700"
+  desc: "A handmade crochet turtle with a purple shell, a cream body and little black eyes. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
 - name: "Strawberry Chocolate Cake Keychain"
   category: "Keychains"
   image: /assets/images/card-choc-cake-keychain.jpg
