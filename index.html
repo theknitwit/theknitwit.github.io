@@ -54,13 +54,14 @@ feature_row:
 @media (max-width:800px){.kw-trust{justify-content:center}}
 .kw-trust li{margin:0;font-size:.85em;color:#6b6b6b}
 .kw-trust li:before{content:"\2713";color:#5f7464;font-weight:700;margin-right:6px}
-.kw-hero-art{position:relative;display:flex;justify-content:center}
+.kw-hero-right{display:flex;flex-direction:column;align-items:center;gap:46px}
+.kw-hero-art{position:relative;display:flex;justify-content:center;width:100%}
 .kw-arch{width:min(400px,86%);aspect-ratio:5/6;border-radius:999px 999px 28px 28px;overflow:hidden;background:#faf6ee;border:3px solid #b8924a;box-shadow:14px 14px 0 #eed4c8}
-.kw-arch img{width:100%;height:100%;object-fit:contain;object-position:center 60%;padding:3%;box-sizing:border-box;margin:0;display:block}
+.kw-arch img{width:100%;height:100%;object-fit:contain;object-position:center 60%;padding:3%;box-sizing:border-box;margin:0;display:block;mix-blend-mode:multiply}
 .kw-spark{position:absolute;color:#b8924a;font-size:1.6rem}
 .kw-spark.s1{top:6%;right:10%}
 .kw-spark.s2{bottom:12%;left:8%;font-size:1.1rem;color:#d9b46a}
-.kw-hero-cap{text-align:center;margin:36px 0 0;padding:0 8px;font-weight:600;line-height:1.4;color:#2f4a3a}
+.page__content .kw-hero-right .kw-hero-cap{position:relative;z-index:3;text-align:center;margin:0 !important;padding:0 8px;font-weight:600;line-height:1.4;color:#2f4a3a}
 .kw-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:1.4em}
 @media (max-width:900px){.kw-tiles{grid-template-columns:repeat(2,1fr);gap:14px}}
 .kw-tile{display:block;text-decoration:none;background:#faf6ee;border:1px solid #eadfca;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -108,7 +109,7 @@ feature_row:
 <p><a class="kw-btn kw-btn-primary" href="/shop/">Shop the collection</a><a class="kw-btn kw-btn-ghost" href="/lessons/">Start learning</a></p>
 <ul class="kw-trust"><li>Handmade, one at a time</li><li>Easy ordering on WhatsApp</li><li>Free lessons</li></ul>
 </div>
-<div>
+<div class="kw-hero-right">
 <div class="kw-hero-art">
 <a class="kw-arch" id="kw-hero-link" style="display:block" href="{{ '/shop/' | relative_url }}"><img id="kw-hero-img" src="{{ first_prod.image | relative_url }}" alt="{{ first_prod.alt }}"></a>
 <span class="kw-spark s1">&#10022;</span><span class="kw-spark s2">&#10022;</span>
@@ -201,7 +202,7 @@ feature_row:
 <script>
 (function(){
   var all={{ site.data.products | jsonify }};
-  var items=(all||[]).filter(function(p){return p.image && !p.sold_out;});
+  var items=(all||[]).filter(function(p){return p.image && !p.sold_out && !p.no_hero;});
   if(!items.length){return;}
   // Changes every Friday at midnight Oman time (UTC+4)
   var day=Math.floor((Date.now()+4*3600000)/86400000);
