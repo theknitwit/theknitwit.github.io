@@ -7,9 +7,11 @@
 @media (max-width:600px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
 .shop-card{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #eadfca;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
 .shop-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.12)}
-.shop-photo{aspect-ratio:1/1;background:#faf6ee;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.shop-photo a{display:block;width:100%;height:100%}
+.shop-photo{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.shop-photo a{position:relative;display:block;width:100%;height:100%}
 .shop-photo img{width:100%;height:100%;object-fit:contain;margin:0;display:block}
+.shop-photo img.shop-photo-alt{position:absolute;top:0;left:0;opacity:0;transition:opacity .35s;background:#fff}
+@media (hover:hover){.shop-card:hover .shop-photo-alt{opacity:1}}
 .shop-info{display:flex;flex-direction:column;flex:1;padding:14px 16px 18px}
 .shop-cat{margin:0 0 4px;font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:#9a8a6a;font-weight:600}
 .shop-name{margin:0 0 8px;font-size:1.02em;line-height:1.3;font-weight:600;color:#2f4a3a;height:2.6em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -40,9 +42,10 @@
 {%- assign link = "https://whatsapp.com/channel/0029VbDsX5SH5JLvxKh5VX0a" -%}
 {%- endif -%}
 {%- capture detail -%}{{ '/shop/item/' | relative_url }}?p={{ p.slug }}{%- endcapture -%}
+{%- assign second = p.photos[1] -%}
 <article class="shop-card" data-category="{{ p.category }}">
 <div class="shop-photo">
-{%- if p.slug %}<a href="{{ detail }}"><img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy"></a>{% else %}<img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy">{% endif %}
+{%- if p.slug %}<a href="{{ detail }}"><img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy">{% if second %}<img class="shop-photo-alt" src="{{ second | relative_url }}" alt="" loading="lazy">{% endif %}</a>{% else %}<img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy">{% endif %}
 </div>
 <div class="shop-info">
 <p class="shop-cat">{{ p.category }}</p>
