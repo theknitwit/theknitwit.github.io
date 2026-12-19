@@ -1,3 +1,103 @@
+- name: "Red Rose Keychain"
+  slug: "red-rose-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-red-rose-1.jpg
+  photos:
+    - /assets/images/keychain-red-rose-1.jpg
+    - /assets/images/keychain-red-rose-2.jpg
+  alt: "Handmade red crochet rose keychain with two green leaves on a silver keyring"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet red rose with two little green leaves, shown on a silver keyring. Lovely on a bag or a set of keys. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Sunflower Keychain"
+  slug: "sunflower-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-sunflower-1.jpg
+  photos:
+    - /assets/images/keychain-sunflower-1.jpg
+  alt: "Handmade crochet sunflower keychain with golden petals and a dark brown centre"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet sunflower with golden yellow petals and a dark brown centre. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Daisy Keychain"
+  slug: "daisy-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-daisy-1.jpg
+  photos:
+    - /assets/images/keychain-daisy-1.jpg
+  alt: "Handmade crochet daisy keychain with white petals and a yellow centre"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet daisy with white petals and a sunny yellow centre. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Blue Rose Keychain"
+  slug: "blue-rose-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-blue-rose-1.jpg
+  photos:
+    - /assets/images/keychain-blue-rose-1.jpg
+  alt: "Handmade deep blue crochet rose keychain"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet rose in a deep royal blue. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Purple Flower Keychain"
+  slug: "purple-flower-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-purple-flower-1.jpg
+  photos:
+    - /assets/images/keychain-purple-flower-1.jpg
+  alt: "Handmade purple crochet flower keychain with a white centre"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet flower with soft purple petals and a white centre. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Red Flower Keychain"
+  slug: "red-flower-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-red-flower-1.jpg
+  photos:
+    - /assets/images/keychain-red-flower-1.jpg
+  alt: "Handmade red crochet flower keychain with a yellow centre"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet flower with deep red petals and a bright yellow centre. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Blue and Tan Flower Keychain"
+  slug: "blue-tan-flower-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-blue-tan-flower-1.jpg
+  photos:
+    - /assets/images/keychain-blue-tan-flower-1.jpg
+  alt: "Handmade crochet flower keychain with bright blue petals and a tan centre"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet flower with bright blue petals and a soft tan centre. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "White and Tan Flower Keychain"
+  slug: "white-tan-flower-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-white-tan-flower-1.jpg
+  photos:
+    - /assets/images/keychain-white-tan-flower-1.jpg
+  alt: "Handmade crochet flower keychain with white petals and a tan centre"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet flower with soft white petals and a tan centre. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
+- name: "Cream Heart Keychain"
+  slug: "cream-heart-keychain"
+  category: "Keychains"
+  image: /assets/images/keychain-cream-heart-1.jpg
+  photos:
+    - /assets/images/keychain-cream-heart-1.jpg
+  alt: "Handmade cream crochet heart keychain"
+  price: "OMR 1.500"
+  old_price: "OMR 2.500"
+  save: "Save OMR 1.000"
+  desc: "A handmade crochet heart in soft cream. Each one is crocheted by hand. Message us on WhatsApp if you would like it with a simple keyring or with colourful beads."
 - name: "Clownfish Keychain"
   slug: "clownfish-keychain"
   category: "Keychains"
