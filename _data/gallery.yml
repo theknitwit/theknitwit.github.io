@@ -1,33 +1,108 @@
 - image: /assets/images/gallery-keychains-group-1.jpg
   alt: "Crochet clownfish, turtle, octopus and blue and yellow fish keychains together"
   caption: "The new keychain family"
-- image: /assets/images/gallery-keychains-group-3.jpg
-  alt: "Crochet clownfish and blue and yellow fish keychains together"
-  caption: "Fishy friends"
-- image: /assets/images/card-set-hero.png
-  alt: "Our hero handmade crochet piece"
-  caption: "Our hero piece"
-- image: /assets/images/card-coffee-cup.jpg
-  alt: "Yellow crochet coffee cup with a sleepy face"
-  caption: "Sleepy coffee cup"
+- image: /assets/images/keychain-red-rose-1.jpg
+  alt: "Handmade red crochet rose keychain with green leaves on a silver keyring"
+  caption: "Red rose keychain"
+- image: /assets/images/coaster-blue-basket-folded.jpg
+  alt: "Small blue bobble crochet coaster folded inside a tan crochet basket"
+  caption: "Blue coaster with basket"
+- image: /assets/images/keychain-sunflower-1.jpg
+  alt: "Handmade crochet sunflower keychain"
+  caption: "Sunflower keychain"
 - image: /assets/images/bookmark-flower-3.jpg
   alt: "Coral crochet flower bookmark on a Thank You card"
   caption: "Coral flower bookmark"
+- image: /assets/images/keychain-daisy-1.jpg
+  alt: "Handmade crochet daisy keychain with white petals and a yellow centre"
+  caption: "Daisy keychain"
+- image: /assets/images/gallery-keychains-group-3.jpg
+  alt: "Crochet clownfish and blue and yellow fish keychains together"
+  caption: "Fishy friends"
+- image: /assets/images/coaster-red-basket-folded.jpg
+  alt: "Small red bobble crochet coaster folded inside a teal crochet basket"
+  caption: "Red coaster with basket"
+- image: /assets/images/keychain-clownfish-1.jpg
+  alt: "Handmade orange crochet clownfish keychain"
+  caption: "Clownfish keychain"
+- image: /assets/images/keychain-blue-rose-1.jpg
+  alt: "Handmade deep blue crochet rose keychain"
+  caption: "Blue rose keychain"
+- image: /assets/images/keychain-turtle-1.jpg
+  alt: "Handmade crochet turtle keychain with a purple shell"
+  caption: "Purple shell turtle keychain"
+- image: /assets/images/coaster-set3-open.jpg
+  alt: "Set of three handmade crochet bobble coasters laid flat"
+  caption: "Set of 3 bobble coasters"
+- image: /assets/images/keychain-octopus-1.jpg
+  alt: "Handmade orange crochet octopus keychain with colourful beads"
+  caption: "Orange octopus keychain"
+- image: /assets/images/keychain-purple-flower-1.jpg
+  alt: "Handmade purple crochet flower keychain"
+  caption: "Purple flower keychain"
+- image: /assets/images/card-coffee-cup.jpg
+  alt: "Yellow crochet coffee cup with a sleepy face"
+  caption: "Sleepy coffee cup"
+- image: /assets/images/keychain-blue-yellow-fish-1.jpg
+  alt: "Handmade crochet fish keychain with a yellow head and a teal body"
+  caption: "Blue and yellow fish keychain"
+- image: /assets/images/coaster-large-folded.jpg
+  alt: "Large white crochet coaster with a red bobble edge, folded closed"
+  caption: "Large bobble coaster"
+- image: /assets/images/keychain-red-flower-1.jpg
+  alt: "Handmade red crochet flower keychain with a yellow centre"
+  caption: "Red flower keychain"
 - image: /assets/images/card-choc-cake-keychain.jpg
   alt: "Crochet chocolate cake keychain with a strawberry"
   caption: "Strawberry chocolate cake keychain"
-- image: /assets/images/bookmark-purple-1.jpg
-  alt: "Purple and white crochet bookmark with a flower"
-  caption: "Purple striped flower bookmark"
+- image: /assets/images/keychain-blue-tan-flower-1.jpg
+  alt: "Handmade crochet flower keychain with blue petals and a tan centre"
+  caption: "Blue and tan flower keychain"
+- image: /assets/images/set3-closed-with-baskets.jpg
+  alt: "Large white and red crochet coaster closed, with a blue coaster in a tan basket and a red coaster in a teal basket"
+  caption: "Set of 3 coasters with 2 baskets"
+- image: /assets/images/keychain-white-tan-flower-1.jpg
+  alt: "Handmade crochet flower keychain with white petals and a tan centre"
+  caption: "White and tan flower keychain"
 - image: /assets/images/card-purple-cake.jpg
   alt: "Purple layer cake keychain"
   caption: "Purple layer cake keychain"
+- image: /assets/images/keychain-cream-heart-1.jpg
+  alt: "Handmade cream crochet heart keychain"
+  caption: "Cream heart keychain"
+- image: /assets/images/coaster-small-open.jpg
+  alt: "Small handmade crochet coaster with a cream centre, a dark brown ring and a red bobble edge"
+  caption: "Small bobble coaster"
+- image: /assets/images/keychain-red-rose-2.jpg
+  alt: "Red crochet rose keychain with two green leaves, seen from another angle"
+  caption: "Red rose, another angle"
 - image: /assets/images/card-choc-roll.jpg
   alt: "Crochet chocolate swiss roll"
   caption: "Chocolate swiss roll"
+- image: /assets/images/coaster-blue-basket-open.jpg
+  alt: "Small blue bobble crochet coaster opened flat next to its basket"
+  caption: "Blue coaster, opened"
 - image: /assets/images/bookmark-rose.jpg
   alt: "Orange crochet rose bookmark"
   caption: "Orange rose bookmark"
+- image: /assets/images/keychain-clownfish-2.jpg
+  alt: "Orange crochet clownfish keychain from the side"
+  caption: "Clownfish, side view"
 - image: /assets/images/card-cream-cupcake.jpg
   alt: "Cream and yellow crochet cake with a blueberry"
   caption: "Blueberry cream cake"
+- image: /assets/images/coaster-red-basket-closeup.jpg
+  alt: "Close-up of the small red bobble crochet coaster in its teal basket"
+  caption: "Red coaster, close-up"
+- image: /assets/images/keychain-blue-yellow-fish-2.jpg
+  alt: "Blue and yellow crochet fish keychain from the front"
+  caption: "Blue and yellow fish, front"
+- image: /assets/images/coaster-set3-closed.jpg
+  alt: "Set of three handmade crochet coasters folded closed into little bouquets"
+  caption: "Coaster set, folded closed"
+- image: /assets/images/keychain-blue-yellow-fish-3.jpg
+  alt: "Blue and yellow crochet fish keychain from another side"
+  caption: "Blue and yellow fish, side view"
+- image: /assets/images/card-set-hero.png
+  alt: "Our hero handmade crochet piece"
+  caption: "Our hero piece"
