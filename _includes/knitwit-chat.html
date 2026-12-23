@@ -59,8 +59,11 @@
       askCity:"Which city are you in? We deliver in Muscat, and can ship elsewhere in Oman and to nearby countries if you're happy to pay the shipping charge.",
       askNote:"Any special request or note? For example colours or a message. Type \"no\" if there is nothing.",
       consent:"Would you like us to send you our new products list from time to time? Only if you agree.",
-      confirm:"If everything looks right, tap the green button. It opens WhatsApp with your order already written. Please press Send there, and we'll reply as soon as we can.",
-      thanks:"Thank you! \uD83E\uDDF6 Once you press Send in WhatsApp, we'll get your order and reply as soon as we can."
+      confirm:"If everything looks right, tap the green button. It opens WhatsApp with your order already written. Please press Send there, and we'll reply as soon as we can.\n\nNo WhatsApp app on your computer? Use WhatsApp Web, or copy your order and paste it into a WhatsApp chat with us.",
+      thanks:"Thank you! \uD83E\uDDF6 Once you press Send in WhatsApp, we'll get your order and reply as soon as we can.",
+      copied:"Copied! \u2705 Now open WhatsApp, start a chat with +",
+      copied2:" and paste your order there. Then press Send, and we'll reply as soon as we can.",
+      copyFail:"I couldn't copy it automatically. Please select the order text above, copy it, and send it to us on WhatsApp."
     }
   };
   var LANG=((document.documentElement.lang||"en")+"").slice(0,2);
@@ -88,24 +91,50 @@
   function num(s){var n=parseFloat(String(s||"").replace(/[^0-9.]/g,""));return isNaN(n)?null:n;}
   function money(n){return "OMR "+n.toFixed(3);}
   function waLink(text){return WA?("https://wa.me/"+WA+"?text="+encodeURIComponent(text)):CHANNEL;}
+  function webLink(text){return WA?("https://web.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(text)):CHANNEL;}
+
+  function copyText(text,done){
+    function fallback(){
+      var t=document.createElement("textarea");
+      t.value=text;
+      t.setAttribute("readonly","");
+      t.style.position="fixed";
+      t.style.opacity="0";
+      document.body.appendChild(t);
+      t.select();
+      var ok=false;
+      try{ok=document.execCommand("copy");}catch(e){ok=false;}
+      document.body.removeChild(t);
+      done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},fallback);
+    }else{
+      fallback();
+    }
+  }
 
   function opts(list){
     var box=mk("div","kwc-opts");
     list.forEach(function(o){
       if(o.href){
-        var a=mk("a","kwc-opt kwc-go",o.label);
+        var a=mk("a",o.plain?"kwc-opt":"kwc-opt kwc-go",o.label);
         a.href=o.href;a.target="_blank";a.rel="noopener";
         if(o.after){a.addEventListener("click",function(){setTimeout(o.after,400);});}
         box.appendChild(a);
       }else{
         var b=mk("button","kwc-opt",o.label);
         b.type="button";
-        b.addEventListener("click",function(){
-          if(box.parentNode){box.parentNode.removeChild(box);}
-          pending=null;
-          me(o.label);
-          o.fn();
-        });
+        if(o.keep){
+          b.addEventListener("click",function(){o.fn();});
+        }else{
+          b.addEventListener("click",function(){
+            if(box.parentNode){box.parentNode.removeChild(box);}
+            pending=null;
+            me(o.label);
+            o.fn();
+          });
+        }
         box.appendChild(b);
       }
     });
@@ -241,6 +270,12 @@
     bot(T.confirm);
     opts([
       {label:"\u2705 Send my order on WhatsApp",href:waLink(msg),after:function(){bot(T.thanks);}},
+      {label:"\uD83D\uDCBB Use WhatsApp Web",href:webLink(msg),plain:true,after:function(){bot(T.thanks);}},
+      {label:"\uD83D\uDCCB Copy my order",keep:true,fn:function(){
+        copyText(msg,function(ok){
+          if(ok){bot(T.copied+(WA||"")+T.copied2);}else{bot(T.copyFail);}
+        });
+      }},
       {label:"Start over",fn:startOrder}
     ]);
   }
