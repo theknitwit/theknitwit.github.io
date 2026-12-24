@@ -1,0 +1,171 @@
+---
+layout: single
+title: "Customer Reviews"
+permalink: /reviews/
+author_profile: false
+---
+
+<style>
+.kw-rf{max-width:640px;margin:2.2em auto 1em;background:#faf6ee;border:1px solid #eadfca;border-radius:18px;padding:22px 22px 18px}
+.kw-rf h2{margin-top:0;border:0;padding:0}
+.kw-rf-row{margin:0 0 14px}
+.kw-rf label,.kw-rf .kw-rf-label{display:block;font-weight:600;color:#2f4a3a;margin-bottom:5px}
+.kw-rf input[type=text],.kw-rf select,.kw-rf textarea{width:100%;box-sizing:border-box;border:1px solid #cfc3a8;border-radius:10px;padding:10px 12px;font:inherit;color:#2f4a3a;background:#fff;margin:0}
+.kw-rate{display:flex;gap:2px}
+.kw-rate button{background:none;border:0;padding:0 4px;font-size:2.2rem;line-height:1;color:#cfc3a8;cursor:pointer}
+.kw-rate button.on{color:#b8924a}
+.kw-rate button:hover{color:#b8924a}
+.kw-rf .kw-rf-check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.kw-rf .kw-rf-check input{margin-top:4px}
+.kw-rf-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.kw-rf-btn{border:2px solid #5f7464;background:#fff;color:#5f7464;border-radius:999px;padding:10px 18px;font:600 .9em 'Montserrat',sans-serif;cursor:pointer}
+.kw-rf-btn:hover{background:#5f7464;color:#fff}
+.kw-rf-btn.main{background:#2e9b4e;border-color:#2e9b4e;color:#fff}
+.kw-rf-btn.main:hover{background:#b8924a;border-color:#b8924a}
+.kw-rf-status{min-height:1.4em;margin:12px 0 0;color:#a33;font-weight:600}
+.kw-rf-status.ok{color:#2e7d3e}
+.kw-rf-note{font-size:.85em;color:#6b6b6b;margin:10px 0 0}
+</style>
+
+<p>Real words from our customers. Every review here was sent to us by someone who bought from The Knit Wit.</p>
+
+{% include reviews-list.html %}
+
+{% unless site.data.reviews and site.data.reviews.size > 0 %}
+<p><em>No reviews yet. Be the first to share what you think below!</em></p>
+{% endunless %}
+
+<section class="kw-rf" id="leave">
+<h2>Leave a review</h2>
+<p>Bought something from The Knit Wit? We'd love to hear what you think. Fill in the form, then send it to us on WhatsApp. We read every review, and we add it to this page once we've approved it.</p>
+
+<div class="kw-rf-row">
+<label for="rv-name">Your first name</label>
+<input id="rv-name" type="text" maxlength="40" autocomplete="given-name">
+</div>
+
+<div class="kw-rf-row">
+<label for="rv-product">What did you buy?</label>
+<select id="rv-product">
+<option>The shop in general</option>
+{% for p in site.data.products %}<option>{{ p.name | escape }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="kw-rf-row">
+<span class="kw-rf-label" id="rv-rate-label">Your rating</span>
+<div class="kw-rate" role="group" aria-labelledby="rv-rate-label">
+<button type="button" data-v="1" aria-label="1 star" aria-pressed="false">&#9733;</button>
+<button type="button" data-v="2" aria-label="2 stars" aria-pressed="false">&#9733;</button>
+<button type="button" data-v="3" aria-label="3 stars" aria-pressed="false">&#9733;</button>
+<button type="button" data-v="4" aria-label="4 stars" aria-pressed="false">&#9733;</button>
+<button type="button" data-v="5" aria-label="5 stars" aria-pressed="false">&#9733;</button>
+</div>
+</div>
+
+<div class="kw-rf-row">
+<label for="rv-text">Your review</label>
+<textarea id="rv-text" rows="5" maxlength="600"></textarea>
+</div>
+
+<div class="kw-rf-row">
+<label class="kw-rf-check" for="rv-ok"><input id="rv-ok" type="checkbox"> <span>I'm happy for my first name and my review to be shown on The Knit Wit website.</span></label>
+</div>
+
+<div class="kw-rf-btns">
+<button type="button" class="kw-rf-btn main" id="rv-wa">&#9989; Send my review on WhatsApp</button>
+<button type="button" class="kw-rf-btn" id="rv-web">&#128187; Use WhatsApp Web</button>
+<button type="button" class="kw-rf-btn" id="rv-copy">&#128203; Copy my review</button>
+</div>
+<p class="kw-rf-status" id="rv-status" role="status"></p>
+<p class="kw-rf-note">Nothing is saved on this website. Your review only reaches us in the WhatsApp message you choose to send.</p>
+</section>
+
+<script>
+(function(){
+  var WA="{{ site.whatsapp_number }}";
+  var CHANNEL="https://whatsapp.com/channel/0029VbDsX5SH5JLvxKh5VX0a";
+  var rating=0;
+  var stars=document.querySelectorAll(".kw-rate button");
+  var statusEl=document.getElementById("rv-status");
+
+  function say(t,ok){statusEl.textContent=t;statusEl.className="kw-rf-status"+(ok?" ok":"");}
+  function paint(){
+    for(var i=0;i<stars.length;i++){
+      var v=parseInt(stars[i].getAttribute("data-v"),10);
+      stars[i].className=(v<=rating)?"on":"";
+      stars[i].setAttribute("aria-pressed",(v===rating)?"true":"false");
+    }
+  }
+  for(var k=0;k<stars.length;k++){
+    stars[k].addEventListener("click",function(){
+      rating=parseInt(this.getAttribute("data-v"),10);
+      paint();
+    });
+  }
+
+  function message(){
+    var name=document.getElementById("rv-name").value.trim();
+    var product=document.getElementById("rv-product").value;
+    var text=document.getElementById("rv-text").value.trim();
+    var ok=document.getElementById("rv-ok").checked;
+    if(!name){say("Please type your first name.");return null;}
+    if(!rating){say("Please tap the stars to give a rating.");return null;}
+    if(text.length<5){say("Please write a few words about your experience.");return null;}
+    if(!ok){say("Please tick the box so we know we may show your review.");return null;}
+    var s="";
+    for(var i=1;i<=5;i++){s+=(i<=rating)?"\u2605":"\u2606";}
+    return "Hi The Knit Wit! I'd like to leave a review:\n\nRating: "+rating+"/5 "+s+"\nProduct: "+product+"\nName: "+name+"\n\n\""+text+"\"\n\nOK to show on the website (first name only): Yes\n\n(Sent from the website review form)";
+  }
+
+  function openUrl(url){
+    var w=window.open(url,"_blank");
+    if(w){w.opener=null;}else{window.location.href=url;}
+  }
+
+  function copyText(text,done){
+    function fallback(){
+      var t=document.createElement("textarea");
+      t.value=text;
+      t.setAttribute("readonly","");
+      t.style.position="fixed";
+      t.style.opacity="0";
+      document.body.appendChild(t);
+      t.select();
+      var ok=false;
+      try{ok=document.execCommand("copy");}catch(e){ok=false;}
+      document.body.removeChild(t);
+      done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},fallback);
+    }else{
+      fallback();
+    }
+  }
+
+  var thanks="Thank you! Please press Send in WhatsApp to finish. We'll add your review to this page once we've approved it.";
+
+  document.getElementById("rv-wa").addEventListener("click",function(){
+    var m=message();
+    if(!m){return;}
+    openUrl(WA?("https://wa.me/"+WA+"?text="+encodeURIComponent(m)):CHANNEL);
+    say(thanks,true);
+  });
+  document.getElementById("rv-web").addEventListener("click",function(){
+    var m=message();
+    if(!m){return;}
+    openUrl(WA?("https://web.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(m)):CHANNEL);
+    say(thanks,true);
+  });
+  document.getElementById("rv-copy").addEventListener("click",function(){
+    var m=message();
+    if(!m){return;}
+    copyText(m,function(ok){
+      if(ok){say("Copied! Now open WhatsApp, start a chat with +"+(WA||"")+" and paste your review there. Then press Send.",true);}
+      else{say("I couldn't copy it automatically. Please select your text, copy it, and send it to us on WhatsApp.");}
+    });
+  });
+})();
+</script>
