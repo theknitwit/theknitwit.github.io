@@ -5,5 +5,7 @@ main:
     url: /shop/
   - title: "Gallery"
     url: /gallery/
+  - title: "Reviews"
+    url: /reviews/
   - title: "About"
     url: /about/
