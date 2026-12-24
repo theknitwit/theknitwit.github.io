@@ -1,0 +1,8 @@
+# Approved customer reviews. They appear on the Reviews page.
+# To add one, put a block like this at the END of the file (without the # signs):
+#
+# - name: "Sara"
+#   rating: 5
+#   product: "Sunflower Keychain"
+#   text: "Lovely and soft, my daughter loves it."
+#   date: 2026-12-24
