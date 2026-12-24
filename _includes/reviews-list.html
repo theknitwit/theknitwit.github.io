@@ -1,0 +1,20 @@
+<style>
+.kw-reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:1.4em 0 2em}
+.kw-review{background:#faf6ee;border:1px solid #eadfca;border-radius:16px;padding:18px 18px 14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.kw-review .kw-stars{margin:0 0 6px;color:#b8924a;font-size:1.25rem;letter-spacing:2px}
+.kw-review .kw-rtext{margin:0 0 10px;color:#3b3b3b;line-height:1.5}
+.kw-review .kw-rname{margin:0;font-size:.85em;font-weight:600;color:#2f4a3a}
+</style>
+{%- if site.data.reviews and site.data.reviews.size > 0 -%}
+{%- assign revs = site.data.reviews | sort: "date" | reverse -%}
+{%- if include.limit -%}{%- assign revs = revs | slice: 0, include.limit -%}{%- endif -%}
+<div class="kw-reviews">
+{%- for r in revs %}
+<article class="kw-review">
+<p class="kw-stars" aria-label="{{ r.rating }} out of 5 stars">{% for i in (1..5) %}{% if i <= r.rating %}&#9733;{% else %}&#9734;{% endif %}{% endfor %}</p>
+<p class="kw-rtext">&ldquo;{{ r.text | escape }}&rdquo;</p>
+<p class="kw-rname">{{ r.name | escape }}{% if r.product %} &middot; {{ r.product | escape }}{% endif %}</p>
+</article>
+{%- endfor %}
+</div>
+{%- endif -%}
