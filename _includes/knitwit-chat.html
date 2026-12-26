@@ -33,8 +33,9 @@
   var CHANNEL="https://whatsapp.com/channel/0029VbDsX5SH5JLvxKh5VX0a";
   var SHOP="{{ '/shop/' | relative_url }}";
   var REVIEWS="{{ '/reviews/#leave' | relative_url }}";
-  var ORDER=["Keychains","Bookmarks","Coasters","Pouches","Show Pieces","Granny Squares"];
+  var ORDER=["Keychains","Bookmarks","Coasters","Pouches","Show Pieces","Granny Squares","Accessories"];
   var CATS=ORDER.filter(function(c){return PRODUCTS.some(function(p){return p.category===c;});});
+  PRODUCTS.forEach(function(p){if(p.category&&CATS.indexOf(p.category)<0){CATS.push(p.category);}});
 
   var TX={
     en:{
@@ -53,6 +54,7 @@
       returns:"If your item arrives damaged, you can return it. If everything is fine with your item, we don't accept returns or exchanges, so please check your order carefully before you confirm.",
       beads:"Our keychains can come with a simple keyring or with colourful beads. Just tell us which you prefer when you order.",
       review:"We'd love to hear what you think! Tap the button to open the review page. It only takes a minute, and we add reviews to the website once we've approved them.",
+      colour:"Would you like it in the colours shown, or in different colours? Type the colours you'd like, or type \"as shown\".",
       fallback:"I'm not sure about that one. The best thing is to ask the owner directly on WhatsApp.",
       talk:"Of course! Tap the button and WhatsApp will open. We reply as soon as we can.",
       waHi:"Hi The Knit Wit! I have a question.",
@@ -229,6 +231,8 @@
         {label:"With beads",fn:function(){addItem(p,n,"with colourful beads");}},
         {label:"Not sure yet",fn:function(){addItem(p,n,"keyring or beads: not decided yet");}}
       ]);
+    }else if(p.category==="Accessories"){
+      ask(T.colour,function(v){addItem(p,n,"colours: "+v);});
     }else{
       addItem(p,n,"");
     }
