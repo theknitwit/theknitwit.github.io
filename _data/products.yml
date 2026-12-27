@@ -8,6 +8,8 @@
     - /assets/images/custom-lace-pearl-3.jpg
   alt: "Handmade white crochet lace hand sleeves with pearl beads"
   price: "OMR 12.000"
+  old_price: "OMR 20.000"
+  save: "Save OMR 8.000"
   desc: "Handmade white crochet lace hand sleeves with pretty pearl beads along the edge. This design was first made as a custom order, and it can be made for you in other colours too. Message us on WhatsApp to choose yours."
 - name: "Flower Headband"
   slug: "flower-headband"
@@ -20,6 +22,8 @@
     - /assets/images/flower-headband-4.jpg
   alt: "Handmade crochet headband with white flowers, dark brown centres and long brown ties"
   price: "OMR 5.000"
+  old_price: "OMR 8.300"
+  save: "Save OMR 3.300"
   desc: "A handmade crochet headband with a row of white flowers with dark brown centres and long brown ties. This design was made as a custom order, and it can be made for you in other colours too. Message us on WhatsApp to choose yours."
 - name: "Red Rose Keychain"
   slug: "red-rose-keychain"
